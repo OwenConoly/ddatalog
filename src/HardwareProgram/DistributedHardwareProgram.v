@@ -3,7 +3,7 @@ From DatalogRocq Require Import HardwareProgram Topologies.Graph.
 From coqutil Require Import Datatypes.List Map.Interface Map.Properties Eqb.
 From Datalog.Util Require Import Map Eqb Default.
 
-#[export] Abbreviation channel_id := nat (only parsing).
+Notation channel_id := nat (only parsing).
 
 Module fwd_from.
   Variant fwd_from {node_id : node_idT} :=
@@ -16,7 +16,7 @@ Module fwd_from.
     #[export] Instance eqb {node_id : node_idT} `{Eqb node_id} : Eqb fwd_from := fwd_from_beq _ eqb.
     #[export] Instance eqb_ok : Eqb_ok eqb. Proof. eqb_ok. Qed.
   End eqb.
-End fwd_from. Export (hints) fwd_from. Abbreviation fwd_from := fwd_from.fwd_from.
+End fwd_from. Export (hints) fwd_from. Notation fwd_from := fwd_from.fwd_from.
 #[export] Register Scheme fwd_from.eqb as beq for fwd_from.fwd_from.
 
 Module fwd_to.
@@ -30,7 +30,7 @@ Module fwd_to.
     #[export] Instance eqb {node_id : node_idT} `{Eqb node_id} : Eqb fwd_to := fwd_to_beq _ eqb.
     #[export] Instance eqb_ok : Eqb_ok eqb. Proof. eqb_ok. Qed.
   End eqb.
-End fwd_to. Export (hints) fwd_to. Abbreviation fwd_to := fwd_to.fwd_to.
+End fwd_to. Export (hints) fwd_to. Notation fwd_to := fwd_to.fwd_to.
 #[export] Register Scheme fwd_to.eqb as beq for fwd_to.fwd_to.
 
 Definition forwarding_table {node_id : node_idT} {mp : map.map (rel_id * fwd_from) (list fwd_to)} :=
@@ -48,7 +48,7 @@ Module node_info.
       tries : list trie;
     }.
   End __.
-End node_info. Abbreviation node_info := node_info.node_info.
+End node_info. Notation node_info := node_info.node_info.
 
 #[export] Instance node_info_default {node_id : node_idT} {_fwd_tbl : map.map (rel_id * fwd_from) (list fwd_to)} :
   WithDefault node_info :=

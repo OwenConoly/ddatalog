@@ -31,7 +31,7 @@ Module vnode.
     #[export] Instance eqb : Eqb vnode := vnode_beq _ eqb.
     #[export] Instance eqb_ok : Eqb_ok eqb. Proof. eqb_ok. Qed.
   End eqb.
-End vnode. Export (hints) vnode. Abbreviation vnode := vnode.vnode.
+End vnode. Export (hints) vnode. Notation vnode := vnode.vnode.
 
 #[local] Existing Instance rel_id.
 #[local] Existing Instance no_fns.

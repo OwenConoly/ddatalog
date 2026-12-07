@@ -37,9 +37,9 @@ Open Scope string_scope.
   {| interp_fun := fun _ _ => None;
      get_nat := fun _ => 0; agg_bop := fun _ x _ => x; agg_id := fun _ => "" |}.
 
-Local Abbreviation rules_only p := {| program.rules := p; program.meta_rules := [] |}.
+Local Notation rules_only p := {| program.rules := p; program.meta_rules := [] |}.
 
-Abbreviation node_id := GridGraph.Node.
+Notation node_id := GridGraph.Node.
 
 (*==========================================================================*)
 (*  The concrete program and indexed layout.                                  *)

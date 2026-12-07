@@ -78,7 +78,7 @@ Proof.
   pose proof (variable_order_ok hyps) as [_ Hset].
   apply Forall_forall. intros c' Hc'. apply in_map_iff in Hc'. destruct Hc' as [c [<- Hc]].
   rewrite Forall_forall in Hnd. cbv [clause_varmap]. cbn [clause.args].
-  rewrite map_var_of_expr_varmap. apply Finite.Injective_map_NoDup_in; [|exact (Hnd c Hc)].
+  rewrite map_var_of_expr_varmap. apply FinFun.Injective_map_NoDup_in; [|exact (Hnd c Hc)].
   intros x y Hx Hy. apply lookup_injective; apply Hset, in_flat_map; eauto.
 Qed.
 
@@ -300,9 +300,9 @@ Context (ninfos : node_id -> node_info) (ft : node_ftable_map)
         (Hfwd : forall n R src, forward (ninfos n) R src = get_or_default (get_or_default ft n) (R, src))
         (ins : fact_locations_map) (Q : fact -> Prop).
 
-Local Abbreviation input := (fun n (f : fact) => Q f /\ In n (get_or_default ins (fact.rel f))).
-Local Abbreviation reach := (dreach ninfos input).
-Local Abbreviation vgraph R := (graph.of_edges (graph_of_ftables_at (get_or_default ins R) ft R)).
+Local Notation input := (fun n (f : fact) => Q f /\ In n (get_or_default ins (fact.rel f))).
+Local Notation reach := (dreach ninfos input).
+Local Notation vgraph R := (graph.of_edges (graph_of_ftables_at (get_or_default ins R) ft R)).
 
 Definition holds_at (f : fact) (v : vnode) : Prop :=
   match v with
@@ -355,7 +355,7 @@ Context (layout : layout_map) (outs : fact_locations_map).
 Context (Hmatch : forall n nf hyps,
             node_fires (ninfos n) nf hyps <-> Exists (fun r => rule.interp r nf hyps) (get_or_default layout n)).
 
-Local Abbreviation P := {| program.rules := source_program layout; program.meta_rules := [] |}.
+Local Notation P := {| program.rules := source_program layout; program.meta_rules := [] |}.
 
 Lemma reach_sound (c : config) :
   reach c -> forall n src f, c n src f -> program.interp P Q f.
@@ -475,7 +475,7 @@ Context {rel : relT} {rel_eqb : Eqb rel} {rel_eqb_ok : Eqb_ok rel_eqb}.
 Definition program_rels (p : list (@Datalog.rule rel exprvar no_fns no_agg)) : list rel :=
   flat_map rule.all_rels p.
 
-Local Abbreviation rules_only p := {| program.rules := p; program.meta_rules := [] |}.
+Local Notation rules_only p := {| program.rules := p; program.meta_rules := [] |}.
 
 Definition relabel_Q (rho : rel -> rel_id) (Q : Datalog.fact (_rel := rel) -> Prop)
     : Datalog.fact (_rel := rel_id) -> Prop :=

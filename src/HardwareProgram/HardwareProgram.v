@@ -69,7 +69,7 @@ Module trie.
   Definition of_rules (rs : list rule) :=
     dedup eqb (flat_map of_rule rs).
 
-End trie. Export (hints) trie. Abbreviation trie := trie.trie.
+End trie. Export (hints) trie. Notation trie := trie.trie.
 #[export] Register Scheme trie.eqb as beq for trie.trie.
 
 Definition trie_id := nat.
@@ -120,7 +120,7 @@ Module trie_hyp.
     interp tries th c1 -> interp tries th c2 -> c1 = c2.
   Proof. intros (t1 & H1 & ->) (t2 & H2 & ->). congruence. Qed.
 
-End trie_hyp. Abbreviation trie_hyp := trie_hyp.trie_hyp.
+End trie_hyp. Notation trie_hyp := trie_hyp.trie_hyp.
 
 Module trie_rule.
   Record trie_rule := mk {
@@ -181,4 +181,4 @@ Module trie_rule.
     f_equal; eauto using trie_hyp.interp_functional.
   Qed.
 
-End trie_rule. Abbreviation trie_rule := trie_rule.trie_rule.
+End trie_rule. Notation trie_rule := trie_rule.trie_rule.

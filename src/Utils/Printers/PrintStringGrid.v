@@ -6,7 +6,7 @@ From DatalogRocq Require Import DistributedDatalogToHardwareCompiler PrintHardwa
 From DatalogRocq Require Import StringDatalogParams GridTopology GridGraph MapInstances.
 From DatalogRocq Require Import FamilyCompiler GraphCompiler CsdaCompiler CspaCompiler PointstoCompiler ReachCompiler TcCompiler TransCompiler TriangleCompiler X9Compiler.
 
-Abbreviation node_id := GridGraph.Node.
+Notation node_id := GridGraph.Node.
 
 Definition nat_to_string (n : nat) : string :=
   NilZero.string_of_uint (Nat.to_uint n).

@@ -12,7 +12,7 @@ Context {node_id : node_idT}.
 Context {fwd_tbl : map.map (rel_id * fwd_from) (list fwd_to)} {trie_map : map.map trie_id trie}.
 
 (* ground/runtime facts at this (numeric-id) layer *)
-Abbreviation dl_fact := (Datalog.fact (_rel := rel_id)).
+Notation dl_fact := (Datalog.fact (_rel := rel_id)).
 
 (* a configuration: which facts are currently present at which node. *)
 Definition config := node_id -> fwd_from -> dl_fact -> Prop.
@@ -60,8 +60,8 @@ End Run.
 Section Adequacy.
 Context (ninfos : node_id -> node_info) (input : node_id -> dl_fact -> Prop).
 
-Abbreviation step  := (dstep ninfos input).
-Abbreviation reach := (dreach ninfos input).
+Notation step  := (dstep ninfos input).
+Notation reach := (dreach ninfos input).
 
 (* a fact is operationally PRESENT at a node when some reachable config holds it there, from a
    source the node forwards to [self]. *)
